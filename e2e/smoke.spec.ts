@@ -7,11 +7,11 @@ async function useTheme(page: Page, theme: "light" | "dark") {
 }
 
 const pages = [
-  "/",
-  "/impressum",
-  "/datenschutz",
+  "./",
+  "impressum",
+  "datenschutz",
   // Any unknown path serves the 404 page
-  "/gibt-es-nicht",
+  "gibt-es-nicht",
 ];
 
 for (const path of pages) {
@@ -51,7 +51,7 @@ test("home page loads without console errors", async ({ page }) => {
   });
   page.on("pageerror", (error) => errors.push(error.message));
 
-  await page.goto("/");
+  await page.goto("./");
   // Scroll through the whole page so every scroll animation runs
   for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 900);
 
@@ -59,7 +59,7 @@ test("home page loads without console errors", async ({ page }) => {
 });
 
 test("site starts dark, switches to light and remembers it", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("html")).toHaveClass(/dark/);
 
   await page.getByRole("button", { name: "Helles Design aktivieren" }).click();
@@ -72,7 +72,7 @@ test("site starts dark, switches to light and remembers it", async ({ page }) =>
 // GSAP undoes its reveals when motion gets turned off; the content must stay visible
 test("content stays visible when reduced motion is switched on mid-visit", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
+  await page.goto("./");
   const reveal = page.locator("[data-reveal]").first();
   await expect(reveal).toBeVisible();
 
@@ -83,7 +83,7 @@ test("content stays visible when reduced motion is switched on mid-visit", async
 
 test("section index jumps to a section and marks it", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("./");
   const link = page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", {
     name: "Werdegang",
   });
@@ -94,7 +94,7 @@ test("section index jumps to a section and marks it", async ({ page }) => {
 });
 
 test("career shows the projects of each station", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const career = page.locator("#werdegang");
   await expect(career.getByRole("heading", { name: /Booking-Tool/ })).toBeVisible();
   await expect(career.getByRole("link", { name: /Choose Thrilling/ })).toHaveAttribute(
@@ -104,7 +104,7 @@ test("career shows the projects of each station", async ({ page }) => {
 });
 
 test("profile links are on every page", async ({ page }) => {
-  for (const path of ["/", "/impressum", "/datenschutz"]) {
+  for (const path of ["./", "impressum", "datenschutz"]) {
     await page.goto(path);
     await expect(page.getByRole("link", { name: /GitHub/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /LinkedIn/ })).toBeVisible();
