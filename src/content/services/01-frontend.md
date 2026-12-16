@@ -1,6 +1,6 @@
 ---
 title: Frontend-Architektur
-summary: Oberflächen mit React und Angular, die mit dem Produkt wachsen. Micro Frontends, saubere Komponenten-Systeme und Code, den auch das nächste Team gern übernimmt.
+summary: Skalierbare Frontends mit React und Angular. Micro-Frontend-Architekturen, konsistente Komponentensysteme, verbindliche Coding Standards und eine Codebasis, die langfristig wartbar bleibt.
 tags: [React, Angular, TypeScript, Micro Frontends]
 order: 1
 ---

@@ -1,6 +1,6 @@
 ---
 title: Performance & Interaktion
-summary: Schnelle, barrierearme Interfaces mit Liebe zum Detail. Aus der Agenturzeit bringe ich Web-Animation und ein Auge für Design mit.
+summary: Performante, barrierearme Benutzeroberflächen mit hohem Anspruch an Detailqualität. Aus der Agenturpraxis stammen fundierte Erfahrung in Web-Animation und ein ausgeprägtes Gespür für Gestaltung.
 tags: [Core Web Vitals, Barrierefreiheit, GSAP, Design-Umsetzung]
 order: 4
 ---

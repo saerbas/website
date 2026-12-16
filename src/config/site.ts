@@ -23,7 +23,7 @@ export const site = {
   location,
   // Current employer, shown under the name
   employer: "Daimler Truck",
-  description: `Persönliche Website von ${name}, ${jobTitle} aus der ${location}: Werdegang und Schwerpunkte in Frontend-Architektur, Cloud und AI.`,
+  description: `Persönliche Website von ${name}, ${jobTitle} aus der ${location}: beruflicher Werdegang und Schwerpunkte in Frontend-Architektur, Cloud und AI Engineering.`,
   locale: "de_DE",
   socials,
   email: "savas-erbas@live.de",
