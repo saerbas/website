@@ -1,0 +1,59 @@
+{
+  "title": "Pick a look for Savas Erbas",
+  "question": "The roll assigned the enamel street sign. Keep it, take an alternate, or ask for three more.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Enamel street sign",
+      "kicker": "THE ROLL",
+      "lineage": "German enamel street-name and house-number plates, DIN 1451 lettering",
+      "thesis": "Your name on a blue street sign, your career as house numbers on the wall.",
+      "palette": ["#1b3f8f", "#f6f4ec", "#e7e3da", "#1c1f24"],
+      "materials": ["vitreous enamel", "plaster wall", "chrome screws"],
+      "viewport": "A large cobalt name plate with white rim fills the top; a white supplementary plate carries the role; a row of house-number plates (2016, 2017, 2020, 2022) leads into the career.",
+      "risk": "Turns into a costume if every element becomes a sign; only names, years and headings get plates, body text stays plain on the wall.",
+      "raised": [
+        {"from": "signals-instruments-vu-meter-bridge", "raise": "Every career station is the same plate format, repeated so the row itself reads as the timeline's ruler."},
+        {"from": "vernacular-ephemera-matchbook-drawer", "raise": "Each project plate is one complete composition (company, year, title), never a generic card."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.webp"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "S-Bahn line map",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Stuttgart S-Bahn and VVS network plans",
+      "thesis": "Your career drawn as one train line, each employer a station.",
+      "palette": ["#fbfbf9", "#15171a", "#2e7d4f", "#e0a100"],
+      "materials": ["network plan", "station roundels"],
+      "viewport": "Name and role top left; one thick coloured line runs across the screen with five stations, the current one larger.",
+      "risk": "Career-as-metro-map is a known idea; it can read like a template if the plan is not exact.",
+      "html": ".impeccable/mocks/decision/pick.html",
+      "comp": ".impeccable/mocks/decision/pick.webp"
+    },
+    {"id": "challenger-shadow-bazaar", "kind": "challenger", "catalogId": "dream-surreal-impossible-worlds-moon-shadow-bazaar", "label": "Moon-shadow bazaar", "verdict": "declined", "palette": ["#0d1424", "#d9a441", "#eef1f6"], "materials": ["moonlight", "stall canvas"], "thesis": "A night market of shadows.", "viewport": "Moonlit lane of stalls.", "risk": "Has nothing to do with a software engineer.", "case": "Fuses poorly: no link to the career or the audience.", "kept": "Every item carries its own small ticket of origin."},
+    {"id": "challenger-tensegrity", "kind": "challenger", "catalogId": "kinetic-sculpture-automata-tensegrity-breathing-column", "label": "Tensegrity column", "verdict": "declined", "palette": ["#1a1a1a", "#d8d5cf", "#c8322b"], "materials": ["carbon rods", "red cord"], "thesis": "A structure held by opposing forces.", "viewport": "A breathing column with force labels.", "risk": "Abstract; visitors would not read it as a person's site.", "case": "Fuses poorly: forces between skills would be invented claims.", "kept": "Layout follows the object's own mounting, not a generic grid."},
+    {"id": "challenger-sukeban", "kind": "challenger", "catalogId": "pop-culture-shelf-sukeban-long-skirt-code", "label": "Annotated dress code", "verdict": "declined", "palette": ["#1d2340", "#ffffff", "#c22b3a"], "materials": ["serge", "embroidery"], "thesis": "A garment annotated rule by rule.", "viewport": "Figure with leader-line callouts.", "risk": "Unrelated subject.", "case": "Fuses poorly: no audience identification.", "kept": "Exact, measured annotation: years and durations stated precisely."},
+    {"id": "challenger-matchbook", "kind": "challenger", "catalogId": "vernacular-ephemera-matchbook-drawer", "label": "Matchbook drawer", "verdict": "declined", "palette": ["#5a1a1f", "#1e3b2c", "#c9a24a"], "materials": ["foil", "card stock"], "thesis": "Each employer as a matchbook from a night out.", "viewport": "Fanned matchbook covers.", "risk": "Nightlife tone clashes with a corporate engineer.", "case": "Holds neither axis: playful but unclear.", "kept": "One cover, one composition."},
+    {"id": "challenger-ink", "kind": "challenger", "catalogId": "medium-native-fluid-ink-basin", "label": "Ink basin", "verdict": "declined", "palette": ["#22305e", "#f7f6f2", "#2b2b2b"], "materials": ["sumi ink", "water"], "thesis": "A marbling basin you stir.", "viewport": "Full-screen WebGL fluid.", "risk": "Heavy WebGL for a business card; hides the content.", "case": "Fuses poorly: the effect leads, the person disappears.", "kept": "Controls named for what they physically do."},
+    {"id": "challenger-vu", "kind": "challenger", "catalogId": "signals-instruments-vu-meter-bridge", "label": "VU-meter bridge", "verdict": "declined", "palette": ["#f1ead8", "#1a1a1a", "#c0392b", "#6b4a2b"], "materials": ["meter glass", "walnut"], "thesis": "Skills as needles on a mixing desk.", "viewport": "A row of meters.", "risk": "Skill levels would be invented numbers.", "case": "Fails on truth: needle levels are claims.", "kept": "Identical units repeated so the row reads as a ruler."}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A clean, white, one-column developer homepage.",
+    "palette": ["#ffffff", "#111827", "#2563eb"],
+    "materials": ["system type", "plain list"],
+    "viewport": "Name, one paragraph, links, then a simple list of positions.",
+    "risk": "Looks like every other developer homepage.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  },
+  "steer": true
+}

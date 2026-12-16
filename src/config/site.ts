@@ -21,13 +21,12 @@ export const site = {
   jobTitle,
   focus: "Full Stack & AI Engineering",
   location,
-  // TODO: current availability, shown in the hero
-  availability: "Offen für neue Herausforderungen",
-  description: `Portfolio von ${name}, ${jobTitle} aus der ${location} mit Fokus auf Frontend-Architektur, Cloud und AI-Engineering.`,
+  // Current employer, shown under the name
+  employer: "Daimler Truck",
+  description: `Persönliche Website von ${name}, ${jobTitle} aus der ${location}: Werdegang und Schwerpunkte in Frontend-Architektur, Cloud und AI.`,
   locale: "de_DE",
   socials,
   email: "savas-erbas@live.de",
-  // Postal address for Impressum and Datenschutz (§ 5 DDG: an address where you can be served).
-  // TODO: fill in before the site goes live; the legal pages show a visible placeholder until then.
-  address: null as readonly string[] | null,
+  // Postal address for Impressum and Datenschutz (§ 18 MStV / § 5 DDG: an address where you can be served).
+  address: ["John-F.-Kennedy-Allee 55", "71686 Remseck am Neckar"] as readonly string[] | null,
 } as const;

@@ -1,7 +1,9 @@
 ---
-role: JavaScript-Entwickler
+role: JavaScript-Entwickler IoT
 company: mondas GmbH
+location: Freiburg
 start: 2020
 end: 2020
-summary: Migration einer IoT-Monitoring-Plattform für Energieanlagen von AngularJS auf React und TypeScript, Datenvisualisierung mit D3 und Highcharts, Dokumentation mit Storybook.
+summary: Mitarbeit an einer KI-unterstützten IoT-Webanwendung. Frontend mit Angular und React, komplexe Datenvisualisierungen mit Highcharts, Unterstützung im Python-Backend (Flask).
+tags: [Angular, React, TypeScript, Highcharts, Flask]
 ---

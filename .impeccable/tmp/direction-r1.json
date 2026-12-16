@@ -1,0 +1,215 @@
+{
+ "title": "Pick a look for Savas Erbas",
+ "question": "New hand. The roll assigned the school exercise book. Keep it, take an alternate, or ask for three more.",
+ "options": [
+  {
+   "id": "assigned-r1",
+   "kind": "assigned",
+   "label": "School exercise book",
+   "kicker": "THE ROLL",
+   "lineage": "German Schulheft: 5 mm squared paper, red margin, royal-blue fountain-pen ink",
+   "thesis": "Your site set on squared paper, like a neat school notebook in royal-blue ink.",
+   "palette": [
+    "#f7f6f1",
+    "#c9d3e3",
+    "#1f3fbf",
+    "#d23a2f",
+    "#1d1f24"
+   ],
+   "materials": [
+    "5 mm squared paper",
+    "fountain-pen ink",
+    "red margin line"
+   ],
+   "viewport": "A paper page with a red margin; your name large in royal blue sits exactly on the grid; a ruled table of stations (year, company, role) runs below like a neatly kept list.",
+   "risk": "Can tip into a childish or doodle look; everything stays crisp type and straight ruled lines, no handwriting or sketches.",
+   "raised": [
+    {
+     "from": "design-canon-hoffmann-gridsmith-showroom",
+     "raise": "The squares re-count per screen width but never stretch: every block snaps to whole grid cells."
+    },
+    {
+     "from": "signals-instruments-night-flight-six-pack",
+     "raise": "A fixed reading sweep: name, role, stations, work, links, in that order on every screen."
+    }
+   ],
+   "html": ".impeccable/mocks/decision/assigned-r1.html",
+   "comp": ".impeccable/mocks/decision/assigned-r1.webp"
+  },
+  {
+   "id": "model-pick-r1",
+   "kind": "pick",
+   "label": "Museum wall labels",
+   "kicker": "IMPECCABLE’S PICK",
+   "lineage": "Gallery wall labels (Staatsgalerie Stuttgart style)",
+   "thesis": "Your projects hang like works in a gallery, each with a small museum label.",
+   "palette": [
+    "#f4f2ee",
+    "#1a1a1a",
+    "#8a8780",
+    "#b8432f"
+   ],
+   "materials": [
+    "white gallery wall",
+    "printed label card"
+   ],
+   "viewport": "A quiet white wall; your name as the exhibition title; projects as framed works with labels: title, year, employer, material (React, Azure ...).",
+   "risk": "Gallery-white minimalism is a familiar look; it relies on exact typography to feel special.",
+   "html": ".impeccable/mocks/decision/model-pick-r1.html",
+   "comp": ".impeccable/mocks/decision/model-pick-r1.webp"
+  },
+  {
+   "id": "ch-polish",
+   "kind": "challenger",
+   "catalogId": "posters-covers-sleeves-polish-film-poster",
+   "label": "Polish film poster",
+   "verdict": "declined",
+   "thesis": "One painted metaphor swallows the sheet.",
+   "palette": [
+    "#5b2a6e",
+    "#b3122e",
+    "#a07a3a"
+   ],
+   "materials": [
+    "gouache",
+    "poster stock"
+   ],
+   "viewport": "A painted figure with bent lettering.",
+   "risk": "Needs real paintings we do not have.",
+   "case": "Loses both: no painting to show, and it hides the facts.",
+   "kept": "One subject owns the whole first view."
+  },
+  {
+   "id": "ch-hoffmann",
+   "kind": "challenger",
+   "catalogId": "design-canon-hoffmann-gridsmith-showroom",
+   "label": "Viennese lattice",
+   "verdict": "declined",
+   "thesis": "Strict black-and-white square lattices.",
+   "palette": [
+    "#ffffff",
+    "#111111",
+    "#b9b9b9"
+   ],
+   "materials": [
+    "lacquer black",
+    "hammered silver"
+   ],
+   "viewport": "Square-punched frames.",
+   "risk": "Ornamental luxury tone.",
+   "case": "Loses both: luxury showroom does not fit an engineer.",
+   "kept": "Cells re-count per width but never stretch."
+  },
+  {
+   "id": "ch-cloud",
+   "kind": "challenger",
+   "catalogId": "dream-surreal-impossible-worlds-cloud-quarry",
+   "label": "Cloud quarry",
+   "verdict": "declined",
+   "thesis": "Cutting blocks of weather.",
+   "palette": [
+    "#f4f6f8",
+    "#5aa0dd",
+    "#7d8590"
+   ],
+   "materials": [
+    "cumulus",
+    "stencil"
+   ],
+   "viewport": "Stacked cloud blocks.",
+   "risk": "A pun on 'cloud' at best.",
+   "case": "Loses both.",
+   "kept": "Deep gaps between sections as structure."
+  },
+  {
+   "id": "ch-skin",
+   "kind": "challenger",
+   "catalogId": "reefs-bioluminescent-nocturnal-chromatophore-skin-language",
+   "label": "Living skin",
+   "verdict": "declined",
+   "thesis": "A skin that changes pattern.",
+   "palette": [
+    "#efe3cf",
+    "#8a3b22",
+    "#2fa39a"
+   ],
+   "materials": [
+    "pigment cells"
+   ],
+   "viewport": "Shader skin.",
+   "risk": "Heavy and unrelated.",
+   "case": "Loses both.",
+   "kept": "Type weight that responds to state."
+  },
+  {
+   "id": "ch-shader",
+   "kind": "challenger",
+   "catalogId": "webgl-shader-portal",
+   "label": "Shader portal",
+   "verdict": "competitive",
+   "thesis": "Full-screen moving colour with thin type on top.",
+   "palette": [
+    "#120a2a",
+    "#f2f2f2",
+    "#ff6a3d"
+   ],
+   "materials": [
+    "WebGL",
+    "film grain"
+   ],
+   "viewport": "One word over a live shader.",
+   "risk": "The look of many creative-developer sites; the person gets lost behind the effect.",
+   "case": "Holds audience recognition, loses on clarity; in the re-roll pool."
+  },
+  {
+   "id": "ch-sixpack",
+   "kind": "challenger",
+   "catalogId": "signals-instruments-night-flight-six-pack",
+   "label": "Night instruments",
+   "verdict": "declined",
+   "thesis": "Six glowing gauges.",
+   "palette": [
+    "#0b0b0b",
+    "#f2f2f2",
+    "#5dffa0"
+   ],
+   "materials": [
+    "instrument glass"
+   ],
+   "viewport": "Two rows of dials.",
+   "risk": "Gauge values would be invented.",
+   "case": "Fails on truth.",
+   "kept": "A fixed reading sweep."
+  }
+ ],
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ },
+ "buildPath": {
+  "value": "code"
+ },
+ "canon": true,
+ "canonCard": {
+  "kind": "canon",
+  "label": "The usual",
+  "thesis": "A clean, white, one-column developer homepage.",
+  "palette": [
+   "#ffffff",
+   "#111827",
+   "#2563eb"
+  ],
+  "materials": [
+   "system type",
+   "plain list"
+  ],
+  "viewport": "Name, one paragraph, links, then a simple list of positions.",
+  "risk": "Looks like every other developer homepage.",
+  "html": ".impeccable/mocks/decision/canon-r1.html",
+  "comp": ".impeccable/mocks/decision/canon-r1.webp"
+ },
+ "steer": true,
+ "followup": true
+}

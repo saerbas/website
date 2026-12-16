@@ -1,0 +1,80 @@
+---
+import { Mail } from "lucide-react";
+
+import SocialLink from "@/components/astro/SocialLink.astro";
+import ThemeToggle from "@/components/astro/ThemeToggle.astro";
+import { intro, sections } from "@/config/home";
+import { site } from "@/config/site";
+
+interface Props {
+  // The name is the page's h1 on the home page only
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const iconLink =
+  "text-muted-foreground hover:text-foreground grid size-11 place-items-center rounded-full transition-colors";
+---
+
+<!-- Profile column: sticky on large screens, on top of the content on small ones. -->
+<header class="pt-16 pb-14 sm:pt-20 lg:sticky lg:top-0 lg:flex lg:max-h-dvh lg:w-[42%] lg:flex-col lg:justify-between lg:py-24">
+  <div data-stagger>
+    {isHome ? (
+      <h1 class="text-[2.75rem] leading-none font-semibold tracking-[-0.04em] sm:text-6xl">
+        {site.name}
+      </h1>
+    ) : (
+      <p class="text-3xl leading-none font-semibold tracking-[-0.035em] sm:text-4xl">
+        <a href={base} class="hover:text-highlight transition-colors">
+          {site.name}
+        </a>
+      </p>
+    )}
+    <p class="mt-4 text-lg font-medium tracking-[-0.01em] sm:text-xl">{site.jobTitle}</p>
+    <p
+      class:list={[
+        "text-muted-foreground mt-4 max-w-xs leading-relaxed",
+        !isHome && "hidden lg:block",
+      ]}
+    >
+      {intro}
+    </p>
+
+    <nav aria-label="Hauptnavigation" class="mt-16 hidden lg:block">
+      <ul>
+        {sections.map((section) => (
+          <li>
+            <a
+              href={isHome ? `#${section.id}` : `${base}#${section.id}`}
+              data-nav-link={section.id}
+              class="group section-label text-muted-foreground hover:text-foreground data-[active]:text-foreground flex w-fit items-center gap-4 py-2.5 transition-colors"
+            >
+              <span
+                aria-hidden="true"
+                class="group-hover:bg-foreground group-data-[active]:bg-highlight h-px w-8 bg-current transition-[width,background-color] duration-300 ease-out group-hover:w-16 group-data-[active]:w-16"
+              />
+              {section.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <ul data-stagger class="mt-8 -ml-3 flex items-center gap-1 lg:mt-0">
+    {site.socials.map((social) => (
+      <li>
+        <SocialLink social={social} class={iconLink} iconClass="size-5" />
+      </li>
+    ))}
+    <li>
+      <a href={`mailto:${site.email}`} aria-label={`E-Mail an ${site.email}`} class={iconLink}>
+        <Mail aria-hidden className="size-5" />
+      </a>
+    </li>
+    <li class="ml-2 border-l pl-2">
+      <ThemeToggle class={`${iconLink} cursor-pointer`} />
+    </li>
+  </ul>
+</header>

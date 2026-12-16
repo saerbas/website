@@ -1,0 +1,18 @@
+---
+interface Props {
+  tags: readonly string[];
+  class?: string;
+}
+
+const { tags, class: className } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul aria-label="Technologien" class:list={["flex flex-wrap gap-2", className]}>
+    {tags.map((tag) => (
+      <li class="bg-highlight-surface text-highlight rounded-full px-3 py-1 text-xs leading-5 font-medium">
+        {tag}
+      </li>
+    ))}
+  </ul>
+)}

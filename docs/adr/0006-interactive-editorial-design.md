@@ -1,6 +1,6 @@
 # 0006. Interactive editorial design
 
-- Status: Accepted
+- Status: Superseded by 0009
 - Date: 2026-12-12
 
 ## Context

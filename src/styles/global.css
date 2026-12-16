@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/geist";
 @import "lenis/dist/lenis.css";
 @plugin "@tailwindcss/typography";
 
@@ -9,13 +9,10 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-signal: var(--signal);
-  --color-inverse: var(--inverse);
-  --color-inverse-foreground: var(--inverse-foreground);
-  --color-inverse-muted: var(--inverse-muted);
-  --color-inverse-signal: var(--inverse-signal);
-  --color-inverse-border: var(--inverse-border);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-highlight: var(--highlight);
+  --color-highlight-surface: var(--highlight-surface);
+  --color-surface: var(--surface);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,67 +36,62 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * Light theme (opt-in through the toggle). The dark theme below is the default look.
+ * `highlight` is the single accent: tags, the active index line, focus rings.
+ * `surface` is the faint tint a row gets on hover.
+ */
 :root {
-  /* Drafting sheet: Bogen (paper), Graphit (ink), Bleistift (pencil), Raster (thin lines), Signalrot */
-  --background: #f2f3f1;
-  --foreground: #22262a;
-  --card: #f7f8f6;
-  --card-foreground: #22262a;
-  --popover: #f7f8f6;
-  --popover-foreground: #22262a;
-  --primary: #22262a;
-  --primary-foreground: #f2f3f1;
-  --secondary: #e6e8e5;
-  --secondary-foreground: #22262a;
-  --muted: #e6e8e5;
-  --muted-foreground: #5a6066;
-  --accent: #e6e8e5;
-  --accent-foreground: #22262a;
-  --destructive: #c4281c;
-  --border: #b9bec3;
-  --input: #b9bec3;
-  --ring: #c4281c;
-  --signal: #c4281c;
-  --line-strong: #22262a;
-  /* Inverted surface (contact footer): stays dark in both themes */
-  --inverse: #22262a;
-  --inverse-foreground: #f2f3f1;
-  --inverse-muted: #b4bac0;
-  --inverse-signal: #ff7a68;
-  --inverse-border: #3d4348;
-  --radius: 0.625rem;
+  --background: #f6f6f4;
+  --foreground: #16181b;
+  --card: #ffffff;
+  --card-foreground: #16181b;
+  --popover: #ffffff;
+  --popover-foreground: #16181b;
+  --primary: #16181b;
+  --primary-foreground: #f6f6f4;
+  --secondary: #e9e9e6;
+  --secondary-foreground: #16181b;
+  --muted: #e9e9e6;
+  --muted-foreground: #565c63;
+  --accent: #e9e9e6;
+  --accent-foreground: #16181b;
+  --destructive: #b42318;
+  --border: #d9dad6;
+  --input: #d9dad6;
+  --ring: #3a55c4;
+  --highlight: #3a55c4;
+  --highlight-surface: #e4e9fb;
+  --surface: rgb(22 24 27 / 0.04);
+  --spotlight: rgb(58 85 196 / 0.07);
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: #1b1e21;
-  --foreground: #e4e6e3;
-  --card: #22262a;
-  --card-foreground: #e4e6e3;
-  --popover: #22262a;
-  --popover-foreground: #e4e6e3;
-  --primary: #e4e6e3;
-  --primary-foreground: #1b1e21;
-  --secondary: #2a2f33;
-  --secondary-foreground: #e4e6e3;
-  --muted: #2a2f33;
-  --muted-foreground: #a3a9ae;
-  --accent: #2a2f33;
-  --accent-foreground: #e4e6e3;
-  --destructive: #ff7a68;
-  --border: #484e54;
-  --input: #484e54;
-  --ring: #ff7a68;
-  --signal: #ff7a68;
-  --line-strong: #e4e6e3;
-  --inverse: #0f1113;
-  --inverse-foreground: #e4e6e3;
-  --inverse-muted: #a3a9ae;
-  --inverse-signal: #ff7a68;
-  --inverse-border: #2f3439;
+  --background: #15171a;
+  --foreground: #e9e9e6;
+  --card: #1c1f23;
+  --card-foreground: #e9e9e6;
+  --popover: #1c1f23;
+  --popover-foreground: #e9e9e6;
+  --primary: #e9e9e6;
+  --primary-foreground: #15171a;
+  --secondary: #23272c;
+  --secondary-foreground: #e9e9e6;
+  --muted: #23272c;
+  --muted-foreground: #9da3a9;
+  --accent: #23272c;
+  --accent-foreground: #e9e9e6;
+  --destructive: #ff8a7a;
+  --border: #2c3036;
+  --input: #2c3036;
+  --ring: #b9caff;
+  --highlight: #b9caff;
+  --highlight-surface: rgb(185 202 255 / 0.1);
+  --surface: rgb(255 255 255 / 0.035);
+  --spotlight: rgb(120 150 255 / 0.09);
 }
 
 @layer base {
@@ -108,49 +100,68 @@
   }
   html {
     @apply font-sans;
-    font-size: 106.25%; /* 17px body */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 4.5rem;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground;
-    line-height: 1.6;
-    font-variant-numeric: tabular-nums;
+    line-height: 1.65;
+    font-feature-settings: "tnum";
   }
-  /* No single word left alone on the last line of a paragraph */
   p {
     text-wrap: pretty;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
+    border-radius: 4px;
   }
   ::selection {
-    background: var(--signal);
+    background: var(--highlight);
     color: var(--background);
   }
 }
 
-/* Shared display heading styles (font-stretch: Archivo's wider cut) */
-@utility display-page {
-  font-size: clamp(3rem, 1rem + 8vw, 8rem);
-  line-height: 0.92;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  font-stretch: 112.5%;
-}
-@utility display-section {
-  font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem);
-  line-height: 0.95;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  font-stretch: 112.5%;
-}
+/* Page titles on sub pages (projects, legal, 404) */
 @utility display-title {
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
   line-height: 1.05;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  font-stretch: 112.5%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Small section labels in the right column */
+@utility section-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/*
+ * Pointer spotlight (src/scripts/motion.ts sets --x/--y). Hidden until the pointer moves,
+ * so touch screens and reduced motion never see it.
+ */
+.spotlight {
+  background: radial-gradient(
+    600px circle at var(--x, 50%) var(--y, -20%),
+    var(--spotlight),
+    transparent 75%
+  );
+}
+
+/*
+ * Rows in a list (career, projects): hovering one dims its siblings.
+ * Only for real pointers; touch never sees a dimmed list.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .row-list:has(.row:hover) .row:not(:hover) {
+    opacity: 0.6;
+  }
 }
 
 /*
@@ -164,34 +175,9 @@
   }
 }
 .motion [data-reveal],
-.motion [data-stagger] > *,
-.motion [data-split] {
+.motion [data-stagger] > * {
   visibility: hidden;
   animation: reveal-fallback 0s 2.5s forwards;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 40s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes pulse-dot {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 55%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 0.6rem transparent;
-  }
-}
-.pulse-dot {
-  animation: pulse-dot 1.8s ease-out infinite;
 }
 
 /* Reduced motion, once for the whole site: no CSS transitions or animations */
@@ -204,12 +190,6 @@
   }
 }
 
-/* Outlined display text for the marquee */
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--foreground);
-}
-
 /* Typography plugin: use the theme tokens instead of its own gray scale */
 .prose {
   --tw-prose-body: var(--foreground);
@@ -219,10 +199,10 @@
   --tw-prose-counters: var(--muted-foreground);
   --tw-prose-bullets: var(--muted-foreground);
   --tw-prose-quotes: var(--foreground);
-  --tw-prose-quote-borders: var(--line-strong);
+  --tw-prose-quote-borders: var(--border);
   --tw-prose-hr: var(--border);
   --tw-prose-code: var(--foreground);
   --tw-prose-captions: var(--muted-foreground);
-  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
 }

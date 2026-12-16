@@ -4,10 +4,10 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-Personal portfolio website of **Savas Erbas**, Senior Software Engineer (Full Stack + AI Engineering).
+Personal website of **Savas Erbas**, Senior Software Engineer (Full Stack + AI Engineering). A digital business card, not a freelancer portfolio: see `PRODUCT.md` (product facts) and `DESIGN.md` (visual system).
 
-- Audience: recruiters, hiring managers, potential clients in Germany. **All visible content is German** (`<html lang="de">`, no i18n layer).
-- Goals: present profile, skills, selected projects and experience; make contact easy; look and feel senior (fast, accessible, polished, no gimmicks).
+- Audience: people who look Savas up (colleagues, network, recruiters who found him elsewhere). **All visible content is German** (`<html lang="de">`, no i18n layer).
+- Goals: present profile, focus areas, selected projects and experience; offer profile links without asking for contact; look and feel senior (fast, accessible, polished, modern motion).
 - Static site, hosted on **GitHub Pages**. There is no backend: no server endpoints, no form handling, no secrets at runtime. Any future AI feature must run client-side or call an external, public API without embedded secrets.
 
 ## Tech stack
@@ -21,7 +21,7 @@ Personal portfolio website of **Savas Erbas**, Senior Software Engineer (Full St
 | Styling       | Tailwind CSS v4 (`@tailwindcss/vite`, CSS-first config in `src/styles/global.css`), `@tailwindcss/typography`    |
 | UI components | shadcn/ui set up (style `radix-nova`, add components on demand), `lucide-react` icons, `cn()` from `@/lib/utils` |
 | Motion        | GSAP (ScrollTrigger, SplitText) + Lenis smooth scroll, set up in `src/scripts/motion.ts` (ADR 0007)              |
-| Fonts         | Self-hosted via Fontsource (`@fontsource-variable/archivo`)                                                      |
+| Fonts         | Self-hosted via Fontsource (`@fontsource-variable/geist`)                                                        |
 | SEO           | `@astrojs/sitemap`, meta/OG/canonical + JSON-LD `Person` in `BaseHead.astro`, `public/robots.txt`                |
 | Lint / format | ESLint 10 flat config (typescript-eslint, eslint-plugin-astro, react-hooks), Prettier (astro + tailwind plugins) |
 | Unit tests    | Vitest + jsdom + Testing Library (`src/**/*.test.{ts,tsx}`)                                                      |
@@ -67,11 +67,11 @@ src/
     react/        # interactive React islands (+ colocated *.test.tsx)
     ui/           # shadcn/ui generated components. Do not hand-edit heavily
   config/site.ts  # central site metadata (name, role, socials, email)
-  content/        # Markdown content (projects/, experience/, services/)
+  content/        # Markdown content (experience/ with projects inside, services/)
   content.config.ts
   layouts/        # BaseLayout.astro
   lib/            # utilities (utils.ts → cn)
-  pages/          # routes (German slugs: /projekte, /impressum, /datenschutz)
+  pages/          # routes (German slugs: /impressum, /datenschutz)
   styles/global.css  # Tailwind entry, theme tokens (CSS variables, light/dark)
   test/setup.ts   # vitest setup (jest-dom)
 docs/             # developer docs: adr/ (decisions), features/ (one file per feature)
@@ -87,8 +87,8 @@ public/           # static files served as-is (favicon, robots.txt, CNAME)
 - React: function components, **named exports**, hooks rules enforced.
 - Styling: Tailwind utilities and the theme tokens (`bg-background`, `text-muted-foreground`, …). No hard-coded colors. Merge classes with `cn()`. Dark mode is class-based (`.dark` on `<html>`). The pre-paint script in `BaseHead.astro` prevents a flash.
 - Internal links and assets must respect `import.meta.env.BASE_URL` (GitHub Pages may serve under `/<repo>`).
-- Content changes (projects etc.) go into `src/content/**` as Markdown that matches the Zod schema, not into components. Site-wide data goes into `src/config/site.ts`.
-- Language: **UI text and content in German** (proper umlauts; address visitors formally with "Sie" unless decided otherwise). **Code, comments, commit messages in English.**
+- Content changes (career stations and their projects, focus areas) go into `src/content/**` as Markdown that matches the Zod schema, not into components. Site-wide data goes into `src/config/site.ts`.
+- Language: **UI text and content in German** (proper umlauts; address visitors with "du" (decided 2026-12-16; legal pages keep their formal text)). **Code, comments, commit messages in English.**
 - Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`).
 - Tests: colocate unit tests next to React islands. Add the route to `e2e/smoke.spec.ts` when you add a page.
 
@@ -122,4 +122,4 @@ Developer docs live in `docs/` (English). See `docs/README.md` for the full rule
 
 ## Open TODOs (content from Savas)
 
-Search the codebase for `TODO`. Still missing: final `site` URL/domain (then the `Sitemap:` line in `robots.txt`), postal address for Impressum/Datenschutz (`site.address`), personal pitch, current availability, profile photo, real project case studies, sharper experience summaries. The privacy policy text is a draft: have it checked before launch.
+Search the codebase for `TODO`. Still missing: final `site` URL/domain (then the `Sitemap:` line in `robots.txt`), personal note for "Über mich" (`src/config/home.ts`), profile photo. The privacy policy text is a draft: have it checked before launch.

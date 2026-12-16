@@ -1,34 +1,30 @@
 # Home page
 
-The one-page overview at `/`: hero, technology band, focus areas, selected projects, about and way of working, and the contact footer. The floating navigation jumps to `#ueber-mich`, `#projekte` and `#kontakt`.
+The one-page profile at `/`. Large screens: a sticky profile column on the left (name as `h1`, role, intro, section index, profile links, theme toggle) and the sections on the right. Small screens: the profile on top, then the sections with sticky section titles. Sections: Über mich (`#ueber-mich`), Werdegang (`#werdegang`, each station with its highlights or its customer projects), Schwerpunkte (`#schwerpunkte`). There are no separate project pages.
 
 ## Code
 
-- `src/pages/index.astro`: page; composes the sections (`BaseLayout fullBleed`)
-- `src/components/astro/Header.astro`: floating pill navigation, social links, theme toggle; hides while scrolling down
-- `src/components/astro/Hero.astro`: statement (`h1`), intro, copy-e-mail button, floating shapes and badges that react to pointer and scroll
-- `src/components/astro/Marquee.astro`: endless technology band
-- `src/components/astro/Services.astro`: focus areas (`#leistungen`); rows open on click/keyboard, a preview follows the mouse
-- `src/components/astro/Projects.astro`: featured projects in two staggered columns, `ProjectFolder.astro` (opens on hover/focus, links to `/projekte`), `ProjectCard.astro` (the cursor label comes from `BaseLayout.astro`)
-- `src/components/astro/About.astro`: scrubbed statement, facts, principles, career stations
-- `src/components/astro/Footer.astro`: contact call to action (`#kontakt`) on every page, legal links
-- `src/components/react/CopyEmail.tsx`: copies the address and confirms with "Kopiert!" (`pill` and `display` variants)
-- `src/components/astro/SectionHeading.astro`, `CoverArt.astro`, `SocialLink.astro` (+ `SocialIcon.astro`): shared pieces; display heading styles are the `display-page`, `display-section` and `display-title` utilities in `global.css`
+- `src/pages/index.astro`: page; renders the sections from config and collections
+- `src/layouts/BaseLayout.astro`: shared two-column shell for every page, pointer spotlight layer
+- `src/components/astro/Profile.astro`: profile column; `isHome` makes the name the `h1`
+- `src/components/astro/Section.astro`: section with its `h2` (sticky on small screens, visually hidden on large ones where the index takes over)
+- `src/components/astro/Tags.astro`: technology chips
+- `src/components/astro/Footer.astro`: colophon, © line, Impressum and Datenschutz
+- `src/components/astro/SocialLink.astro` (+ `SocialIcon.astro`): profile links
+- `src/lib/experience.ts`: period labels ("seit 2022", "2017 – 2020") and sorting of stations
 
 ## Content and config
 
-- Hero, technology band, about and contact copy: `src/config/home.ts`
-- Name, role, location, availability, e-mail, social links: `src/config/site.ts`
-- Focus areas: `src/content/services/*.md` (`title`, `summary`, `tags`, `art`, `order`)
-- Projects: `src/content/projects/*.md`; `featured: true` ones appear on the home page, sorted by `order`
-- Stations: `src/content/experience/*.md`, current position (no `end`) first
+- Intro, Über mich paragraphs and the section list: `src/config/home.ts`
+- Name, role, employer, location, e-mail, social links: `src/config/site.ts`
+- Stations: `src/content/experience/*.md` (`role`, `company`, `location?`, `start`, `end?`, `summary`, `highlights`, `projects` with `title`, `client?`, `summary`, `url?`, `tags`; plus station `tags`), current position first. Source: Savas's CV
+- Focus areas: `src/content/services/*.md` (`title`, `summary`, `tags`, `order`)
 
 ## Tests
 
-- `src/components/react/CopyEmail.test.tsx`: copy, reset, fallback when the clipboard is unavailable
-- `e2e/smoke.spec.ts`: axe in light and dark, no console errors, copy button, focus area toggle, folder link
+- `src/lib/experience.test.ts`: period labels and sort order
+- `e2e/smoke.spec.ts`: axe in light and dark, no console errors, no sideways scrolling at 320px, section index jumps and marks the section, career shows projects, profile links on every page
 
 ## Notes
 
-- Placeholders to replace: pitch (`home.ts`), project texts and images, GitHub link, Daimler Truck summary.
-- Design: [ADR 0006](../adr/0006-interactive-editorial-design.md). Motion: [motion.md](motion.md).
+- Positioning (personal site, no contact call to action, "du"): `PRODUCT.md` and [ADR 0009](../adr/0009-personal-profile-site.md), projects inside the career: [ADR 0010](../adr/0010-projects-inside-career.md). Visual system: `DESIGN.md`.

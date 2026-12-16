@@ -1,5 +1,5 @@
 ---
-import fontUrl from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import fontUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 
 import "@/styles/global.css";
 import { site } from "@/config/site";
@@ -28,7 +28,7 @@ const personJsonLd = JSON.stringify({
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
-<!-- Found late otherwise (only after the CSS loads): a late swap shifts the large headlines -->
+<!-- Found late otherwise (only after the CSS loads): a late swap shifts the headlines -->
 <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
@@ -50,9 +50,9 @@ const personJsonLd = JSON.stringify({
 
 <script type="application/ld+json" set:html={personJsonLd} />
 <!--
-  Before paint: apply the theme (no flash of the wrong theme), mark that scripts run
-  (`.js`: collapsible panels start closed) and that motion is allowed (`.motion`:
-  elements animated in by src/scripts/motion.ts start hidden).
+  Before paint: apply the theme (no flash of the wrong theme; dark unless the visitor
+  chose light with the toggle), mark that scripts run (`.js`) and that motion is allowed
+  (`.motion`: elements animated in by src/scripts/motion.ts start hidden).
 -->
 <script is:inline define:vars={{ motionQuery, themeKey }}>
   const root = document.documentElement;
@@ -61,9 +61,8 @@ const personJsonLd = JSON.stringify({
   try {
     stored = localStorage.getItem(themeKey);
   } catch {
-    // Storage blocked by the visitor: follow the system setting
+    // Storage blocked by the visitor: use the default
   }
-  const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.classList.toggle("dark", dark);
+  root.classList.toggle("dark", stored !== "light");
   root.classList.toggle("motion", matchMedia(motionQuery).matches);
 </script>

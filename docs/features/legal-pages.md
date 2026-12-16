@@ -15,5 +15,4 @@
 
 ## Notes
 
-- Do not go live before `site.address` is set.
 - The privacy text is a draft written from what the site actually does (no cookies, no analytics, self-hosted fonts). Update it when that changes (e.g. analytics, embeds, a contact form), and have it checked before launch.

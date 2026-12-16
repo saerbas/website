@@ -1,15 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-// Astro removes the `ssr` attribute once an island has hydrated
-async function waitForHydration(control: Locator) {
-  await expect(control.page().locator("astro-island[ssr]", { has: control })).toHaveCount(0);
+// The site starts dark; light is the visitor's stored choice
+async function useTheme(page: Page, theme: "light" | "dark") {
+  await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
 }
 
 const pages = [
   "/",
-  "/projekte",
-  "/projekte/micro-frontends",
   "/impressum",
   "/datenschutz",
   // Any unknown path serves the 404 page
@@ -21,10 +19,12 @@ for (const path of pages) {
     test(`${path} renders without a11y violations (${colorScheme})`, async ({ page }) => {
       // Reduced motion shows every element in its final state, so contrast is measured
       // on finished content instead of mid-animation opacity.
-      await page.emulateMedia({ reducedMotion: "reduce", colorScheme });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await useTheme(page, colorScheme);
       await page.goto(path);
       await expect(page.locator("html")).toHaveAttribute("lang", "de");
-      await expect(page.locator("main h1")).toBeVisible();
+      // The home page h1 is the name in the profile column, sub pages have it in <main>
+      await expect(page.locator("body > div h1")).toBeVisible();
 
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
       expect(results.violations).toEqual([]);
@@ -52,22 +52,21 @@ test("home page loads without console errors", async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message));
 
   await page.goto("/");
-  // Scroll through the whole page so every scroll animation and lazy island runs
+  // Scroll through the whole page so every scroll animation runs
   for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 900);
-  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
 
   expect(errors).toEqual([]);
 });
 
-test("theme toggle switches to dark mode and remembers it", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+test("site starts dark, switches to light and remembers it", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Dunkles Design aktivieren" }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
 
-  await expect(page.locator("html")).toHaveClass(/dark/);
-  await expect(page.getByRole("button", { name: "Helles Design aktivieren" })).toBeVisible();
+  await page.getByRole("button", { name: "Helles Design aktivieren" }).click();
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
+  await expect(page.getByRole("button", { name: "Dunkles Design aktivieren" })).toBeVisible();
   await page.reload();
-  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
 });
 
 // GSAP undoes its reveals when motion gets turned off; the content must stay visible
@@ -79,35 +78,36 @@ test("content stays visible when reduced motion is switched on mid-visit", async
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(reveal).toBeVisible();
-  await expect(page.locator("[data-split]").first()).toBeVisible();
+  await expect(page.locator("[data-stagger] > *").first()).toBeVisible();
 });
 
-test("copy e-mail button confirms the copy", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("section index jumps to a section and marks it", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  const button = page.getByRole("button", { name: "E-Mail kopieren" });
-  await waitForHydration(button);
+  const link = page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", {
+    name: "Werdegang",
+  });
 
-  await button.click();
-
-  await expect(page.getByRole("button", { name: "Kopiert!" })).toBeVisible();
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain("@");
+  await link.click();
+  await expect(page).toHaveURL(/#werdegang$/);
+  await expect(link).toHaveAttribute("data-active", "");
 });
 
-test("focus areas open and close", async ({ page }) => {
+test("career shows the projects of each station", async ({ page }) => {
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Cloud & Backend" });
-
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText("Services und APIs auf Microsoft Azure")).toBeVisible();
+  const career = page.locator("#werdegang");
+  await expect(career.getByRole("heading", { name: /Booking-Tool/ })).toBeVisible();
+  await expect(career.getByRole("link", { name: /Choose Thrilling/ })).toHaveAttribute(
+    "target",
+    "_blank",
+  );
 });
 
-test("project folder leads to the overview", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: /Alle Projekte ansehen/ }).click();
-  await expect(page).toHaveURL(/\/projekte\/?$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Projekte" })).toBeVisible();
+test("profile links are on every page", async ({ page }) => {
+  for (const path of ["/", "/impressum", "/datenschutz"]) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name: /GitHub/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /LinkedIn/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /E-Mail an/ })).toBeVisible();
+  }
 });

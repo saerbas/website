@@ -1,30 +1,28 @@
 # Motion and smooth scrolling
 
-Pages scroll smoothly (Lenis), headlines reveal line by line, content fades in while scrolling, and some elements move with parallax. Visitors who prefer reduced motion get native scrolling and static content.
+Pages scroll smoothly (Lenis). Content sharpens and rises in when it enters the view, a soft light follows the mouse, and the section index marks the section in view. Visitors who prefer reduced motion get native scrolling, static content and no spotlight.
 
 ## Code
 
-- `src/scripts/motion.ts`: Lenis + GSAP setup, same-page anchor scrolling (offset taken from the CSS `scroll-padding-top`), the declarative animations
-- `src/layouts/BaseLayout.astro`: calls `initMotion()` and mounts `CursorLabel.astro` on every page
+- `src/scripts/motion.ts`: Lenis + GSAP setup, same-page anchor scrolling (offset taken from the CSS `scroll-padding-top`), reveals, pointer spotlight (fine pointers only), section index tracking (IntersectionObserver, runs without motion too)
+- `src/layouts/BaseLayout.astro`: calls `initMotion()`, holds the `[data-spotlight]` layer
 - `src/components/astro/BaseHead.astro`: sets `.js` and `.motion` on `<html>` before paint; `motion.ts` removes `.motion` again if the visitor switches to reduced motion mid-visit
-- `src/lib/prefs.ts`: the media queries, shared with the inline script. Component scripts that use `ScrollTrigger` register it themselves, because they can run before `motion.ts`
-- `src/styles/global.css`: hidden start state and its fallback, marquee and pulse keyframes, Lenis CSS, one site-wide `prefers-reduced-motion` rule that turns off all CSS transitions and animations
-- Component scripts with their own motion: `Header.astro` (hide on scroll down), `Hero.astro` (shapes; the idle drift pauses while the hero is off-screen), `Services.astro` (preview), `CursorLabel.astro`
+- `src/lib/prefs.ts`: the media queries, shared with the inline script
+- `src/styles/global.css`: hidden start state and its fallback, spotlight gradient, sibling dimming for `.row-list`, Lenis CSS, one site-wide `prefers-reduced-motion` rule that turns off all CSS transitions and animations
 
 ## Data attributes
 
-| Attribute                        | Effect                                             |
-| -------------------------------- | -------------------------------------------------- |
-| `data-reveal`                    | fade and rise in; `data-reveal-delay="0.3"` delays |
-| `data-stagger`                   | children reveal one after another                  |
-| `data-split="load"` / `"scroll"` | masked line reveal on load or when in view         |
-| `data-scrub`                     | words brighten with the scroll position            |
-| `data-parallax="0.1"`            | vertical parallax relative to the parent           |
+| Attribute              | Effect                                                       |
+| ---------------------- | ------------------------------------------------------------ |
+| `data-reveal`          | fade, sharpen and rise in; `data-reveal-delay="0.3"` delays  |
+| `data-stagger`         | children reveal one after another                            |
+| `data-section`         | home section tracked by the index                            |
+| `data-nav-link="<id>"` | index entry; gets `data-active` while its section is in view |
 
 ## Tests
 
-- `e2e/smoke.spec.ts`: no console errors while scrolling the home page; axe runs with reduced motion; content stays visible when reduced motion is switched on mid-visit
+- `e2e/smoke.spec.ts`: no console errors while scrolling the home page; axe runs with reduced motion; content stays visible when reduced motion is switched on mid-visit; the index marks the section after a jump
 
 ## Notes
 
-- Decisions: [ADR 0007](../adr/0007-gsap-and-lenis-for-motion.md).
+- Decisions: [ADR 0007](../adr/0007-gsap-and-lenis-for-motion.md), [ADR 0009](../adr/0009-personal-profile-site.md).

@@ -1,6 +1,6 @@
 # 0004. Projects and experience as content collections
 
-- Status: Accepted
+- Status: Accepted (the `projects` collection is removed by [0010](0010-projects-inside-career.md))
 - Date: 2026-12-11
 
 ## Context

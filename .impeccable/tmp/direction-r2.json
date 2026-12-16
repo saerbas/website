@@ -1,0 +1,102 @@
+{
+ "title": "Pick a look for Savas Erbas",
+ "question": "Modern hand: three contemporary directions, all smoothly animated and fully responsive. Open a card to see it move.",
+ "options": [
+  {
+   "id": "g-kinetic",
+   "kind": "grounded",
+   "label": "Big type, smooth scroll",
+   "lineage": "Contemporary award-site personal pages with smooth scroll and kinetic type",
+   "thesis": "Your name huge on screen, letters sliding in, career stations gliding sideways as you scroll.",
+   "palette": [
+    "#efede8",
+    "#141414",
+    "#ff4f1f",
+    "#ffffff"
+   ],
+   "materials": [
+    "oversized variable type",
+    "smooth scroll",
+    "pinned horizontal track"
+   ],
+   "viewport": "Giant two-line name revealed letter-row by row, a short intro on the right, the first station cards peeking at the bottom.",
+   "risk": "Motion-heavy; it has to stay fast on phones and calm down fully with reduced motion.",
+   "html": ".impeccable/mocks/decision/kinetic.html",
+   "comp": ".impeccable/mocks/decision/kinetic.webp"
+  },
+  {
+   "id": "g-bento",
+   "kind": "grounded",
+   "label": "Bento tiles",
+   "lineage": "Bento-grid layouts known from Apple and modern product pages",
+   "thesis": "Everything about you on one screen as rounded tiles that pop in one after another.",
+   "palette": [
+    "#ecebe7",
+    "#ffffff",
+    "#111111",
+    "#2f5bff"
+   ],
+   "materials": [
+    "rounded tiles",
+    "live details (local time)",
+    "running stack band"
+   ],
+   "viewport": "A tile grid: big name tile, current-job tile in black, Stuttgart tile with live local time, career tile, stack tile with a running band.",
+   "risk": "Very popular right now, so it may look like many other sites; tiles must hold real content, not decoration.",
+   "html": ".impeccable/mocks/decision/bento.html",
+   "comp": ".impeccable/mocks/decision/bento.webp"
+  },
+  {
+   "id": "g-split",
+   "kind": "grounded",
+   "label": "Sticky profile, dark",
+   "lineage": "Two-column developer profiles with a fixed left side",
+   "thesis": "You stay pinned on the left while your career and projects scroll by on the right, with a soft light following the cursor.",
+   "palette": [
+    "#15171a",
+    "#e8e8e6",
+    "#9aa0a6",
+    "#b9ccff"
+   ],
+   "materials": [
+    "soft cursor light",
+    "sticky column",
+    "hover-lit rows"
+   ],
+   "viewport": "Left: name, role, short intro, section index and links. Right: career entries that light up on hover.",
+   "risk": "A well-known developer layout; distinct only through finish and motion detail.",
+   "html": ".impeccable/mocks/decision/split.html",
+   "comp": ".impeccable/mocks/decision/split.webp"
+  }
+ ],
+ "buildPath": {
+  "value": "code"
+ },
+ "canon": true,
+ "canonCard": {
+  "kind": "canon",
+  "label": "The usual",
+  "thesis": "Minimal one-column page like leerob.com or paco.me, with soft blur-in motion.",
+  "palette": [
+   "#fcfcfc",
+   "#111111",
+   "#888888"
+  ],
+  "materials": [
+   "small type",
+   "plain lists"
+  ],
+  "viewport": "Name, one paragraph, career list, links.",
+  "risk": "Very quiet; little motion to show off.",
+  "html": ".impeccable/mocks/decision/canon-r2.html",
+  "comp": ".impeccable/mocks/decision/canon-r2.webp"
+ },
+ "steer": true,
+ "followup": true,
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ }
+}

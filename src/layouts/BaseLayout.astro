@@ -1,42 +1,43 @@
 ---
 import BaseHead from "@/components/astro/BaseHead.astro";
-import CursorLabel from "@/components/astro/CursorLabel.astro";
 import Footer from "@/components/astro/Footer.astro";
-import Header from "@/components/astro/Header.astro";
+import Profile from "@/components/astro/Profile.astro";
 
 interface Props {
   title?: string;
   description?: string;
-  // Sections span the full width and handle their own spacing (home page)
-  fullBleed?: boolean;
+  // Home page: the name in the profile column is the h1 and the index tracks the sections
+  isHome?: boolean;
 }
 
-const { title, description, fullBleed = false } = Astro.props;
+const { title, description, isHome = false } = Astro.props;
 ---
 
 <html lang="de">
   <head>
     <BaseHead title={title} description={description} />
   </head>
-  <body class="flex min-h-dvh flex-col antialiased">
+  <body class="antialiased">
     <a
       href="#main"
       class="bg-primary text-primary-foreground sr-only z-[60] rounded-full px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
     >
       Zum Inhalt springen
     </a>
-    <Header />
-    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
-      {fullBleed ? (
-        <slot />
-      ) : (
-        <div class="mx-auto w-full max-w-6xl px-5 pt-32 pb-24 sm:px-8 sm:pt-40">
+    <div
+      aria-hidden="true"
+      data-spotlight
+      class="spotlight pointer-events-none fixed inset-0 -z-10 opacity-0 transition-opacity duration-700"
+    ></div>
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:flex lg:min-h-dvh lg:justify-between lg:gap-16 lg:px-12">
+      <Profile isHome={isHome} />
+      <div class="flex flex-col lg:w-[54%] lg:py-24">
+        <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
           <slot />
-        </div>
-      )}
-    </main>
-    <Footer />
-    <CursorLabel />
+        </main>
+        <Footer />
+      </div>
+    </div>
     <script>
       import { initMotion } from "@/scripts/motion";
 

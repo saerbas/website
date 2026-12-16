@@ -1,7 +1,25 @@
 ---
-role: Software Engineer
+role: Software Engineer Frontend
 company: adesso SE
+location: Stuttgart
 start: 2020
-end: 2022
-summary: Full-Stack-Entwicklung mit React, Angular und TypeScript im Frontend sowie FastAPI (Python) und PostgreSQL im Backend, getestet und ausgeliefert über Docker, Jenkins und Azure.
+end: 2021
+summary: Frontend- und Full-Stack-Entwicklung in Kundenprojekten aus Automotive und Industrie, in agilen Scrum-Teams.
+projects:
+  - title: Booking-Tool „Rent a Van“
+    client: Mercedes-Benz Vans Mobility
+    summary: Ganzheitliche Entwicklung vom React-Frontend bis zum FastAPI-Backend mit PostgreSQL. Container-Infrastruktur mit Docker und Kubernetes, Test-Pipeline mit Jest und TestCafe.
+    tags: [React, TypeScript, FastAPI, PostgreSQL, Kubernetes]
+  - title: Access & Identity Management
+    client: Daimler Fleetboard
+    summary: Angular-Frontend und Backend-Services mit Spring Boot, Login über Azure AD B2C, Betrieb mit Docker und Kubernetes in Azure.
+    tags: [Angular, RxJS, Spring Boot, Azure AD B2C, Kubernetes]
+  - title: Service-Management-Webanwendung
+    client: BMW
+    summary: Angular-Frontend in einem internationalen Scrum-Team, Update von Angular 7 auf 12, Cloud-Infrastruktur in AWS.
+    tags: [Angular, RxJS, AWS, Docker]
+  - title: E-Commerce-Plattform für Wasserpumpen
+    client: Panasonic
+    summary: Frontend mit React und TypeScript, State-Management mit Redux.
+    tags: [React, TypeScript, Redux, SCSS]
 ---

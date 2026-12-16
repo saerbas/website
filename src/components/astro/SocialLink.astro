@@ -5,11 +5,10 @@ import type { SocialLink } from "@/config/site";
 interface Props {
   social: SocialLink;
   class?: string;
-  // Show the label next to the icon (it is always the accessible name)
-  showLabel?: boolean;
+  iconClass?: string;
 }
 
-const { social, class: className, showLabel = false } = Astro.props;
+const { social, class: className, iconClass } = Astro.props;
 ---
 
 <!-- Profile links open in a new tab; rel="me" marks them as the site owner's identity. -->
@@ -20,6 +19,5 @@ const { social, class: className, showLabel = false } = Astro.props;
   aria-label={`${social.label} (öffnet in neuem Tab)`}
   class={className}
 >
-  <SocialIcon icon={social.icon} />
-  {showLabel && social.label}
+  <SocialIcon icon={social.icon} class={iconClass} />
 </a>

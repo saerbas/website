@@ -1,16 +1,99 @@
 ---
-import About from "@/components/astro/About.astro";
-import Hero from "@/components/astro/Hero.astro";
-import Marquee from "@/components/astro/Marquee.astro";
-import Projects from "@/components/astro/Projects.astro";
-import Services from "@/components/astro/Services.astro";
+import { getCollection } from "astro:content";
+import { ArrowUpRight } from "lucide-react";
+
+import Section from "@/components/astro/Section.astro";
+import Tags from "@/components/astro/Tags.astro";
+import { about, sections } from "@/config/home";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { byRecency, formatPeriod } from "@/lib/experience";
+
+const experience = (await getCollection("experience")).sort((a, b) => byRecency(a.data, b.data));
+const focus = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+
+const title = Object.fromEntries(sections.map((section) => [section.id, section.label]));
+const muted = "text-muted-foreground text-[0.9375rem] leading-relaxed";
 ---
 
-<BaseLayout fullBleed>
-  <Hero />
-  <Marquee />
-  <Services />
-  <Projects />
-  <About />
+<BaseLayout isHome>
+  <Section id="ueber-mich" title={title["ueber-mich"]}>
+    <div data-stagger class="text-muted-foreground space-y-4 text-[1.0625rem] leading-relaxed">
+      {about.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="werdegang" title={title.werdegang}>
+    <ol class="row-list space-y-12 lg:space-y-2">
+      {experience.map(({ data }) => (
+        <li
+          data-reveal
+          class="row lg:hover:bg-surface grid gap-2 rounded-xl transition-[background-color,opacity] duration-300 sm:grid-cols-[7rem_1fr] sm:gap-6 lg:-mx-5 lg:p-5"
+        >
+          <p class="text-muted-foreground pt-0.5 text-sm">{formatPeriod(data)}</p>
+          <div>
+            <h3 class="leading-snug font-medium">{data.role}</h3>
+            <p class="text-muted-foreground mt-0.5 text-sm">
+              {data.company}
+              {data.location && `, ${data.location}`}
+            </p>
+            <p class:list={[muted, "mt-3"]}>{data.summary}</p>
+
+            {data.highlights.length > 0 && (
+              <ul class:list={[muted, "marker:text-border mt-3 list-disc space-y-1.5 pl-4"]}>
+                {data.highlights.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+
+            {data.projects.length > 0 && (
+              <ul class="mt-6 space-y-6 border-l pl-5">
+                {data.projects.map((project) => (
+                  <li>
+                    <h4 class="text-[0.9375rem] leading-snug font-medium">
+                      {project.url ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener"
+                          class="hover:text-highlight inline-flex items-baseline gap-1 transition-colors"
+                        >
+                          {project.title}
+                          <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+                          <span class="sr-only">(öffnet in neuem Tab)</span>
+                        </a>
+                      ) : (
+                        project.title
+                      )}
+                      {project.client && (
+                        <span class="text-muted-foreground font-normal"> · {project.client}</span>
+                      )}
+                    </h4>
+                    <p class:list={[muted, "mt-1.5"]}>{project.summary}</p>
+                    <Tags tags={project.tags} class="mt-3" />
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <Tags tags={data.tags} class="mt-4" />
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="schwerpunkte" title={title.schwerpunkte}>
+    <ul class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+      {focus.map(({ data }) => (
+        <li data-reveal>
+          <h3 class="font-medium">{data.title}</h3>
+          <p class:list={[muted, "mt-2"]}>{data.summary}</p>
+          <Tags tags={data.tags} class="mt-4" />
+        </li>
+      ))}
+    </ul>
+  </Section>
 </BaseLayout>
