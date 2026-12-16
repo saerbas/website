@@ -1,0 +1,19 @@
+---
+import { site } from "@/config/site";
+---
+
+<!-- Name and postal address from src/config/site.ts, with a visible placeholder until it is set. -->
+<p>
+  {site.name}
+  <br />
+  {site.address ? (
+    site.address.map((line) => (
+      <>
+        {line}
+        <br />
+      </>
+    ))
+  ) : (
+    <span class="text-signal">[Anschrift wird ergänzt]</span>
+  )}
+</p>

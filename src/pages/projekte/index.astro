@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+
+import ProjectCard from "@/components/astro/ProjectCard.astro";
+import { site } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Projekte"
+  description={`Alle Projekte von ${site.name}: Frontend-Architektur, Cloud und AI-Engineering.`}
+>
+  <p data-reveal class="text-muted-foreground flex items-center gap-3 text-sm font-medium">
+    <span class="text-signal">({String(projects.length).padStart(2, "0")})</span>
+    Archiv
+  </p>
+  <h1 data-split="load" class="display-page mt-6">
+    Projekte
+  </h1>
+  <p
+    data-reveal
+    data-reveal-delay="0.3"
+    class="text-muted-foreground mt-8 max-w-[52ch] text-lg leading-relaxed"
+  >
+    Eine Auswahl aus Konzern, Beratung, Produktfirma und Agentur. Jede Fallstudie zeigt
+    Ausgangslage, Lösung und Ergebnis.
+  </p>
+
+  <ul class="mt-20 grid grid-cols-1 gap-x-10 gap-y-20 sm:mt-28 md:grid-cols-2 lg:gap-x-16">
+    {projects.map((project) => (
+      <li data-reveal>
+        <ProjectCard project={project} headingLevel="h2" />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

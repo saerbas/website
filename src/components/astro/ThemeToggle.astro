@@ -1,0 +1,33 @@
+---
+import { Moon, Sun } from "lucide-react";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!--
+  The <html> class is the single source of truth (ADR 0003, 0008): CSS shows the matching
+  icon and label, the script only flips the class and remembers the choice.
+-->
+<button type="button" data-theme-toggle class={className}>
+  <span class="sr-only dark:hidden">Dunkles Design aktivieren</span>
+  <span class="sr-only hidden dark:inline">Helles Design aktivieren</span>
+  <Moon aria-hidden className="size-4 dark:hidden" />
+  <Sun aria-hidden className="hidden size-4 dark:block" />
+</button>
+
+<script>
+  import { themeKey } from "@/lib/prefs";
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem(themeKey, dark ? "dark" : "light");
+    } catch {
+      // Storage blocked: the switch still works for this page view
+    }
+  });
+</script>

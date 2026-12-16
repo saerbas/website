@@ -1,0 +1,49 @@
+---
+// A round label that follows the mouse over elements marked with `data-cursor="Text"`.
+// Decorative only: those elements contain a real link with its own accessible name.
+---
+
+<div
+  data-cursor-label
+  aria-hidden="true"
+  class="bg-signal text-background pointer-events-none fixed top-0 left-0 z-40 hidden size-24 place-items-center rounded-full text-sm font-semibold opacity-0 md:grid"
+></div>
+
+<script>
+  import { gsap } from "gsap";
+
+  import { finePointerQuery, motionQuery } from "@/lib/prefs";
+
+  const label = document.querySelector<HTMLElement>("[data-cursor-label]");
+  const targets = gsap.utils.toArray<HTMLElement>("[data-cursor]");
+
+  if (label && targets.length > 0) {
+    gsap.matchMedia().add(`${motionQuery} and ${finePointerQuery}`, () => {
+      gsap.set(label, { xPercent: -50, yPercent: -50, scale: 0 });
+      const x = gsap.quickTo(label, "x", { duration: 0.45, ease: "power3.out" });
+      const y = gsap.quickTo(label, "y", { duration: 0.45, ease: "power3.out" });
+
+      const cleanups = targets.map((target) => {
+        const enter = (event: PointerEvent) => {
+          label.textContent = target.dataset.cursor ?? "";
+          gsap.set(label, { x: event.clientX, y: event.clientY });
+          gsap.to(label, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)" });
+        };
+        const move = (event: PointerEvent) => {
+          x(event.clientX);
+          y(event.clientY);
+        };
+        const leave = () => gsap.to(label, { autoAlpha: 0, scale: 0, duration: 0.3 });
+        target.addEventListener("pointerenter", enter);
+        target.addEventListener("pointermove", move);
+        target.addEventListener("pointerleave", leave);
+        return () => {
+          target.removeEventListener("pointerenter", enter);
+          target.removeEventListener("pointermove", move);
+          target.removeEventListener("pointerleave", leave);
+        };
+      });
+      return () => cleanups.forEach((cleanup) => cleanup());
+    });
+  }
+</script>

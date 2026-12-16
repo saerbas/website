@@ -1,0 +1,21 @@
+---
+import PostalAddress from "@/components/astro/PostalAddress.astro";
+import { site } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Impressum" description={`Impressum der Website von ${site.name}.`}>
+  <h1 class="display-title mt-10">Impressum</h1>
+  <div class="prose prose-lg prose-headings:font-semibold prose-headings:tracking-tight prose-headings:font-stretch-[112.5%] prose-a:decoration-signal mt-10 max-w-[66ch]">
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <PostalAddress />
+
+    <h2>Kontakt</h2>
+    <p>
+      E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <PostalAddress />
+  </div>
+</BaseLayout>

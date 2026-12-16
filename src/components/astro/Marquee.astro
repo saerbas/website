@@ -1,0 +1,26 @@
+---
+import { stack } from "@/config/home";
+---
+
+<!-- Endless band of technologies. The list is rendered twice so the loop has no seam. -->
+<section aria-label="Technologien" class="marquee overflow-hidden border-y py-6 sm:py-8">
+  <div class="marquee-track flex w-max">
+    {[0, 1].map((copy) => (
+      <ul class="flex shrink-0 items-center" aria-hidden={copy === 1 ? "true" : undefined}>
+        {stack.map((item, index) => (
+          <li class="flex items-center">
+            <span
+              class:list={[
+                "px-6 text-[clamp(1.75rem,1rem+3vw,3.5rem)] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap font-stretch-[112.5%] sm:px-10",
+                index % 2 === 1 && "text-outline",
+              ]}
+            >
+              {item}
+            </span>
+            <span aria-hidden="true" class="bg-signal size-2.5 rounded-full" />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,69 @@
+---
+import fontUrl from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+
+import "@/styles/global.css";
+import { site } from "@/config/site";
+import { motionQuery, themeKey } from "@/lib/prefs";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Social preview (1200×630) in public/; OG needs an absolute URL
+const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
+const personJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: Astro.site?.toString(),
+  sameAs: site.socials.map((social) => social.href),
+});
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<!-- Found late otherwise (only after the CSS loads): a late swap shifts the large headlines -->
+<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+<link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+<meta name="generator" content={Astro.generator} />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name}, ${site.jobTitle}`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={personJsonLd} />
+<!--
+  Before paint: apply the theme (no flash of the wrong theme), mark that scripts run
+  (`.js`: collapsible panels start closed) and that motion is allowed (`.motion`:
+  elements animated in by src/scripts/motion.ts start hidden).
+-->
+<script is:inline define:vars={{ motionQuery, themeKey }}>
+  const root = document.documentElement;
+  root.classList.add("js");
+  let stored = null;
+  try {
+    stored = localStorage.getItem(themeKey);
+  } catch {
+    // Storage blocked by the visitor: follow the system setting
+  }
+  const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.classList.toggle("dark", dark);
+  root.classList.toggle("motion", matchMedia(motionQuery).matches);
+</script>

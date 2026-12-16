@@ -1,0 +1,46 @@
+---
+import BaseHead from "@/components/astro/BaseHead.astro";
+import CursorLabel from "@/components/astro/CursorLabel.astro";
+import Footer from "@/components/astro/Footer.astro";
+import Header from "@/components/astro/Header.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  // Sections span the full width and handle their own spacing (home page)
+  fullBleed?: boolean;
+}
+
+const { title, description, fullBleed = false } = Astro.props;
+---
+
+<html lang="de">
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body class="flex min-h-dvh flex-col antialiased">
+    <a
+      href="#main"
+      class="bg-primary text-primary-foreground sr-only z-[60] rounded-full px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Zum Inhalt springen
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      {fullBleed ? (
+        <slot />
+      ) : (
+        <div class="mx-auto w-full max-w-6xl px-5 pt-32 pb-24 sm:px-8 sm:pt-40">
+          <slot />
+        </div>
+      )}
+    </main>
+    <Footer />
+    <CursorLabel />
+    <script>
+      import { initMotion } from "@/scripts/motion";
+
+      initMotion();
+    </script>
+  </body>
+</html>

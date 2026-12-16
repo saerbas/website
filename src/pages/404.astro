@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Seite nicht gefunden">
+  <h1 class="display-title mt-10">Diese Seite gibt es nicht.</h1>
+  <p class="mt-4 max-w-[52ch] text-[1.25rem] leading-snug">
+    Die Adresse ist veraltet oder falsch geschrieben.
+    <a
+      href={import.meta.env.BASE_URL}
+      class="decoration-border hover:decoration-signal underline decoration-2 underline-offset-4"
+    >
+      Zur Startseite
+    </a>
+  </p>
+</BaseLayout>

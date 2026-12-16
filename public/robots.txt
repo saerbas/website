@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# TODO: once the domain is final, add: Sitemap: https://<domain>/sitemap-index.xml

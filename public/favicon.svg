@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .ink { stroke: #22262a; fill: none; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #e4e6e3; } }
+  </style>
+  <!-- A drawing sheet with its title block -->
+  <rect class="ink" x="2" y="4" width="28" height="24" stroke-width="2.5" />
+  <path class="ink" d="M15 28V19h15" stroke-width="2" />
+  <rect x="18" y="22" width="4" height="3" fill="#c4281c" />
+</svg>

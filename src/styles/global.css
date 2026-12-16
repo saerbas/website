@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "lenis/dist/lenis.css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-signal: var(--signal);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-signal: var(--inverse-signal);
+  --color-inverse-border: var(--inverse-border);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Drafting sheet: Bogen (paper), Graphit (ink), Bleistift (pencil), Raster (thin lines), Signalrot */
+  --background: #f2f3f1;
+  --foreground: #22262a;
+  --card: #f7f8f6;
+  --card-foreground: #22262a;
+  --popover: #f7f8f6;
+  --popover-foreground: #22262a;
+  --primary: #22262a;
+  --primary-foreground: #f2f3f1;
+  --secondary: #e6e8e5;
+  --secondary-foreground: #22262a;
+  --muted: #e6e8e5;
+  --muted-foreground: #5a6066;
+  --accent: #e6e8e5;
+  --accent-foreground: #22262a;
+  --destructive: #c4281c;
+  --border: #b9bec3;
+  --input: #b9bec3;
+  --ring: #c4281c;
+  --signal: #c4281c;
+  --line-strong: #22262a;
+  /* Inverted surface (contact footer): stays dark in both themes */
+  --inverse: #22262a;
+  --inverse-foreground: #f2f3f1;
+  --inverse-muted: #b4bac0;
+  --inverse-signal: #ff7a68;
+  --inverse-border: #3d4348;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #1b1e21;
+  --foreground: #e4e6e3;
+  --card: #22262a;
+  --card-foreground: #e4e6e3;
+  --popover: #22262a;
+  --popover-foreground: #e4e6e3;
+  --primary: #e4e6e3;
+  --primary-foreground: #1b1e21;
+  --secondary: #2a2f33;
+  --secondary-foreground: #e4e6e3;
+  --muted: #2a2f33;
+  --muted-foreground: #a3a9ae;
+  --accent: #2a2f33;
+  --accent-foreground: #e4e6e3;
+  --destructive: #ff7a68;
+  --border: #484e54;
+  --input: #484e54;
+  --ring: #ff7a68;
+  --signal: #ff7a68;
+  --line-strong: #e4e6e3;
+  --inverse: #0f1113;
+  --inverse-foreground: #e4e6e3;
+  --inverse-muted: #a3a9ae;
+  --inverse-signal: #ff7a68;
+  --inverse-border: #2f3439;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 106.25%; /* 17px body */
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  /* No single word left alone on the last line of a paragraph */
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--signal);
+    color: var(--background);
+  }
+}
+
+/* Shared display heading styles (font-stretch: Archivo's wider cut) */
+@utility display-page {
+  font-size: clamp(3rem, 1rem + 8vw, 8rem);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-stretch: 112.5%;
+}
+@utility display-section {
+  font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-stretch: 112.5%;
+}
+@utility display-title {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-stretch: 112.5%;
+}
+
+/*
+ * Motion: `.motion` is set on <html> before paint when the visitor allows motion.
+ * Elements animated in by src/scripts/motion.ts start hidden to avoid a flash; the
+ * fallback animation shows them anyway if the script never runs.
+ */
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+.motion [data-reveal],
+.motion [data-stagger] > *,
+.motion [data-split] {
+  visibility: hidden;
+  animation: reveal-fallback 0s 2.5s forwards;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0.6rem transparent;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-out infinite;
+}
+
+/* Reduced motion, once for the whole site: no CSS transitions or animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Outlined display text for the marquee */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--foreground);
+}
+
+/* Typography plugin: use the theme tokens instead of its own gray scale */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--line-strong);
+  --tw-prose-hr: var(--border);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--border);
+}

@@ -1,0 +1,25 @@
+---
+import SocialIcon from "@/components/astro/SocialIcon.astro";
+import type { SocialLink } from "@/config/site";
+
+interface Props {
+  social: SocialLink;
+  class?: string;
+  // Show the label next to the icon (it is always the accessible name)
+  showLabel?: boolean;
+}
+
+const { social, class: className, showLabel = false } = Astro.props;
+---
+
+<!-- Profile links open in a new tab; rel="me" marks them as the site owner's identity. -->
+<a
+  href={social.href}
+  rel="me noopener"
+  target="_blank"
+  aria-label={`${social.label} (öffnet in neuem Tab)`}
+  class={className}
+>
+  <SocialIcon icon={social.icon} />
+  {showLabel && social.label}
+</a>

@@ -1,0 +1,151 @@
+---
+import type { coverArts } from "@/content.config";
+
+interface Props {
+  variant: (typeof coverArts)[number];
+  class?: string;
+}
+
+const { variant, class: className } = Astro.props;
+
+// Abstract placeholder artwork (400×300), drawn in theme colors so it follows light/dark mode.
+const cx = 200;
+const cy = 150;
+const polar = (r: number, deg: number) => ({
+  x: cx + r * Math.cos((deg * Math.PI) / 180),
+  y: cy + r * Math.sin((deg * Math.PI) / 180),
+});
+
+const gridCells = Array.from({ length: 10 * 7 }, (_, n) => {
+  const i = n % 10;
+  const j = Math.floor(n / 10);
+  const kind = (i * 7 + j * 3) % 11 === 0 ? "signal" : (i + j) % 3 === 0 ? "solid" : "outline";
+  return { x: 49 + i * 32, y: 47 + j * 32, kind };
+});
+
+const nodes = [
+  [70, 80],
+  [150, 60],
+  [120, 170],
+  [210, 130],
+  [290, 70],
+  [250, 220],
+  [340, 160],
+  [70, 240],
+  [180, 250],
+] as const;
+const edges = [
+  [0, 1],
+  [0, 2],
+  [1, 3],
+  [2, 3],
+  [3, 4],
+  [3, 5],
+  [4, 6],
+  [5, 6],
+  [2, 7],
+  [7, 8],
+  [8, 5],
+  [1, 4],
+] as const;
+
+const waves = Array.from({ length: 9 }, (_, k) => {
+  const baseY = 50 + k * 25;
+  const amp = 8 + k * 2.5;
+  let d = `M -10 ${baseY}`;
+  for (let x = -10; x <= 410; x += 10) {
+    d += ` L ${x} ${(baseY + Math.sin(x / 38 + k * 0.6) * amp).toFixed(1)}`;
+  }
+  return { d, signal: k === 4 };
+});
+
+const layers = [210, 175, 140, 105].map((y) => `200,${y - 48} 318,${y} 200,${y + 48} 82,${y}`);
+---
+
+<svg
+  viewBox="0 0 400 300"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  class:list={["block", className]}
+>
+  <rect width="400" height="300" class="fill-secondary"></rect>
+
+  {variant === "orbit" && (
+    <g fill="none">
+      {[40, 80, 120, 160].map((r) => (
+        <circle cx={cx} cy={cy} r={r} class="stroke-foreground/30" />
+      ))}
+      <circle cx={cx} cy={cy} r="22" class="fill-foreground" />
+      <circle cx={polar(120, -35).x} cy={polar(120, -35).y} r="9" class="fill-signal" />
+      <circle cx={polar(80, 150).x} cy={polar(80, 150).y} r="5" class="fill-foreground" />
+      <circle cx={polar(160, 70).x} cy={polar(160, 70).y} r="4" class="fill-foreground/60" />
+    </g>
+  )}
+
+  {variant === "grid" &&
+    gridCells.map((cell) => (
+      <rect
+        x={cell.x}
+        y={cell.y}
+        width="14"
+        height="14"
+        rx="2"
+        class:list={[
+          cell.kind === "signal" && "fill-signal",
+          cell.kind === "solid" && "fill-foreground",
+          cell.kind === "outline" && "stroke-foreground/30 fill-none",
+        ]}
+      />
+    ))}
+
+  {variant === "nodes" && (
+    <g>
+      {edges.map(([a, b]) => (
+        <line
+          x1={nodes[a][0]}
+          y1={nodes[a][1]}
+          x2={nodes[b][0]}
+          y2={nodes[b][1]}
+          class="stroke-foreground/35"
+        />
+      ))}
+      {nodes.map(([x, y], index) =>
+        index === 3 ? (
+          <g>
+            <circle cx={x} cy={y} r="22" class="stroke-signal fill-none" />
+            <circle cx={x} cy={y} r="12" class="fill-signal" />
+          </g>
+        ) : (
+          <circle cx={x} cy={y} r="7" class="fill-foreground stroke-secondary" stroke-width="4" />
+        ),
+      )}
+    </g>
+  )}
+
+  {variant === "wave" && (
+    <g fill="none">
+      {waves.map((wave) => (
+        <path
+          d={wave.d}
+          stroke-width={wave.signal ? 3 : 1.25}
+          class={wave.signal ? "stroke-signal" : "stroke-foreground/40"}
+        />
+      ))}
+    </g>
+  )}
+
+  {variant === "stack" && (
+    <g stroke-linejoin="round">
+      {layers.map((points, index) => (
+        <polygon
+          points={points}
+          stroke-width="1.5"
+          class:list={[
+            "stroke-foreground",
+            index === layers.length - 1 ? "fill-signal" : "fill-background",
+          ]}
+        />
+      ))}
+    </g>
+  )}
+</svg>
